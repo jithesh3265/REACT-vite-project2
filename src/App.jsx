@@ -42,6 +42,7 @@ const validate = (e) => {
 
       setWeight(value)
       setIsWeight(true)
+      
     }
   }
   else{
@@ -60,6 +61,8 @@ const validate = (e) => {
   }
 
   console.log(name,value);
+
+  
   
 }
 
@@ -80,25 +83,25 @@ const calculate=()=>{
 
     
     
-    if(BMI<18){
+    if(BMI_value<18){
 
       setColor('#91bfffff')
       setContent('UnderWeight')
       setBorderColor('#91bfffff')
     }
-    else if(BMI>=18 && BMI<25){
+    else if(BMI_value>=18 && BMI_value<25){
 
       setColor('#00d600ff')
       setContent('Normal')
       setBorderColor('#00d600ff')
     }
-    else if(BMI>=25 && BMI<30){
+    else if(BMI_value>=25 && BMI_value<30){
 
       setColor('#e1e500ff')
       setContent('OverWeight')
       setBorderColor('#e1e500ff')
     }
-    else if(BMI>=30 && BMI<40){
+    else if(BMI_value>=30 && BMI_value<40){
 
       setColor('#ff932eff')
       setContent('Obese')
@@ -114,11 +117,20 @@ const calculate=()=>{
     
   }
 
-  
-  
-
 }
 
+  const reset=()=>{
+
+    setHeight("")
+    setWeight("")
+    setBMI(10)
+    setContent("")
+    setBorderColor('black')
+    setIsHeight(true)
+    setIsWeight(true)
+  }
+
+  
 
   return (
     <>
@@ -136,27 +148,31 @@ const calculate=()=>{
                 style={{borderColor:borderColor,borderWidth:'3px'}}
               />
   
-              <p style={{color:'white'}}>Height (in cm) :</p> 
+              <p style={{color:'white',marginTop:'20px'}}>Height (in cm) :</p> 
               <input type="text" className="form-control"
                 name="height"
                 onChange={(e)=>validate(e)}
                 value={height}
                 style={{borderColor:borderColor,borderWidth:'3px'}}
               />
+
+              {!isHeight && <p style={{color:'red'}}>invalid input</p>}
   
-              <p style={{color:'white'}}>Weight (in kg) :</p> 
+              <p style={{color:'white',marginTop:'20px'}}>Weight (in kg) :</p> 
               <input type="text" className="form-control"
                 name="weight"
                 onChange={(e)=>validate(e)}
                 value={weight}
                 style={{borderColor:borderColor,borderWidth:"3px"}}
               />
+
+              {!isWeight && <p style={{color:'red'}}>invalid input</p>}
   
-                <div className="buttons">
+                <div className="buttons mt-5">
   
                   <button type="button" className="btn btn-outline-light" onClick={calculate}>FIND</button>
     
-                  <button type="button" className="btn btn-outline-danger ms-5">RESET</button>
+                  <button type="button" className="btn btn-outline-danger ms-5" onClick={reset}>RESET</button>
   
                 </div>
 
